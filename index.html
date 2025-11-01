@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samiul Islam Himel - Ultra-Professional Social Links</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Variables */
+        :root {
+            --primary-color: #00c6ff; 
+            --secondary-color: #0c1a2e; 
+            --text-color: #f0f8ff; 
+            --facebook-color: #1877f2;
+            --x-color: #222222; 
+            --telegram-color: #2aabee;
+            --tiktok-color: #FF0050; 
+            --instagram-color: #d6249f; 
+            --whatsapp-color: #25d366;
+            --email-color: #ea4335;
+            --shadow-dark: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        /* 1. গ্লোইং ব্যাকগ্রাউন্ড অ্যানিমেশন */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0d1a2f; 
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden; 
+            flex-direction: column;
+            padding: 20px;
+            
+            background: radial-gradient(circle at center, #1b385e 0%, #0d1a2f 70%);
+            animation: slowGlow 15s infinite alternate; 
+        }
+
+        @keyframes slowGlow {
+            0% { background-color: #0d1a2f; }
+            50% { background-color: #152b49; } 
+            100% { background-color: #0d1a2f; }
+        }
+
+        /* কার্ড বা প্রোফাইল কন্টেইনার স্টাইল */
+        .profile-container {
+            width: 90%;
+            max-width: 500px;
+            background-color: rgba(26, 42, 64, 0.8);
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow-dark), 0 0 50px rgba(0, 198, 255, 0.3); 
+            text-align: center;
+            backdrop-filter: blur(10px); 
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 2. শিরনামে গ্লিচ ইফেক্ট */
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            text-shadow: 0 0 15px rgba(0, 198, 255, 0.7);
+            position: relative;
+            animation: glitch 1.5s infinite alternate;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 #ff00c1; 
+            animation: glitchTop 1.5s infinite alternate;
+        }
+
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 #00ffff; 
+            animation: glitchBottom 1.5s infinite alternate;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            100% { transform: translate(0); }
+        }
+        @keyframes glitchTop { 20% { top: -2px; left: 2px; } }
+        @keyframes glitchBottom { 20% { top: 2px; left: -2px; } }
+
+        /* সোশ্যাল লিংক স্টাইল */
+        .social-links {
+            list-style: none;
+            padding: 0;
+            margin: 30px 0;
+            display: grid;
+            gap: 15px;
+        }
+
+        .social-link-item a {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 20px;
+            border-radius: 15px;
+            color: var(--text-color);
+            font-weight: 600;
+            transition: color 0.4s, transform 0.4s ease; 
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+            overflow: hidden; 
+            background-color: rgba(255, 255, 255, 0.05); 
+        }
+
+        .social-link-item a i {
+            margin-right: 15px;
+            font-size: 1.4rem;
+            transition: transform 0.4s ease;
+            z-index: 2;
+        }
+
+        /* 3. লিকুইড ফিল হোভার ইফেক্ট */
+        .liquid-fill {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            transform: translateY(100%); 
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+        }
+
+        .social-link-item a:hover .liquid-fill {
+            transform: translateY(0); 
+        }
+
+        .social-link-item a:hover {
+            transform: translateY(-5px) scale(1.03);
+            color: #ffffff; 
+            box-shadow: 0 10px 40px rgba(0, 198, 255, 0.5);
+        }
+
+        .social-link-item a:hover i {
+            transform: scale(1.15);
+        }
+
+        /* স্পেসিফিক লিকুইড কালারস */
+        .facebook .liquid-fill { background-color: var(--facebook-color); }
+        .x-twitter .liquid-fill { background-color: var(--x-color); }
+        .telegram .liquid-fill { background-color: var(--telegram-color); }
+        .tiktok .liquid-fill { background-color: var(--tiktok-color); } 
+        /* ইনস্টাগ্রামের জন্য গ্রেডিয়েন্ট */
+        .instagram .liquid-fill { 
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+        .whatsapp .liquid-fill { background-color: var(--whatsapp-color); }
+        .email .liquid-fill { background-color: var(--email-color); }
+
+        /* 4. কপিরাইট অ্যানিমেশন */
+        .copyright {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            position: relative;
+        }
+
+        .copyright span {
+            display: inline-block;
+            animation: colorChange 5s infinite alternate;
+        }
+
+        @keyframes colorChange {
+            0% { color: #00c6ff; }
+            33% { color: #ff007b; }
+            66% { color: #00ff88; }
+            100% { color: #ffa500; }
+        }
+
+        .year-animation {
+            display: inline-block;
+            font-weight: 700;
+            margin-left: 5px;
+            position: relative;
+            overflow: hidden;
+            line-height: 1.2;
+            height: 1.2em; 
+            width: 45px;
+            vertical-align: middle;
+        }
+
+        .year-animation span {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            animation: yearSlide 5s infinite;
+        }
+
+        .year-animation span:nth-child(1) { animation-delay: 0s; }
+        .year-animation span:nth-child(2) { animation-delay: 1s; }
+        .year-animation span:nth-child(3) { animation-delay: 2s; }
+        .year-animation span:nth-child(4) { animation-delay: 3s; }
+        .year-animation span:nth-child(5) { animation-delay: 4s; }
+
+        @keyframes yearSlide {
+            0%, 10% { transform: translateY(0); opacity: 1; }
+            20% { transform: translateY(-100%); opacity: 0; }
+            80%, 100% { transform: translateY(100%); opacity: 0; }
+        }
+    </style>
+    </head>
+<body>
+
+    <div class="profile-container">
+        <header class="header">
+            <h1 class="glitch" data-text="Samiul Islam Himel">Samiul Islam Himel</h1>
+        </header>
+
+        <ul class="social-links">
+            <li class="social-link-item x-twitter">
+                <a href="https://x.com/islam_hime37923" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-x-twitter"></i> 
+                    X (Twitter)
+                    <span class="liquid-fill"></span>
+                </a>
+            </li>
+            
+            <li class="social-link-item facebook">
+                <a href="https://www.facebook.com/share/17TaRtiD3A/" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-facebook-f"></i>
+                    Facebook
+                    <span class="liquid-fill"></span>
+                </a>
+            </li>
+            
+            <li class="social-link-item telegram">
+                <a href="t.me/SH_Himel_official" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-telegram-plane"></i>
+                    Telegram
+                    <span class="liquid-fill"></span>
+                </a>
+            </li>
+
+            <li class="social-link-item tiktok">
+                <a href="https://www.tiktok.com/@sh_himel_official" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-tiktok"></i>
+                    TikTok
+                    <span class="liquid-fill"></span>
+                </a>
+            </li>
+            
+            <li class="social-link-item instagram">
+                <a href="https://www.instagram.com/sh_himel_official?igsh=MXFvdDJyd21xaG4yZA==" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-instagram"></i>
+                    Instagram
+                    <span class="liquid-fill"></span>
+                </a>
+            </li>
+            
+            <li class="social-link-item whatsapp">
+                <a href="https://wa.me/8801873228584" target="_blank" rel="noopener noreferrer">
+                    <i class="fab fa-whatsapp"></i>
+                    WhatsApp
+                    <span class="liquid-fill"></span>
+                </a>
+            </li>
+            
+            <li class="social-link-item email">
+                <a href="mailto:samiulmnw9@gmail.com">
+                    <i class="fas fa-envelope"></i>
+                    Email (samiulmnw9@gmail.com)
+                    <span class="liquid-fill"></span>
+                </a>
+            </li>
+        </ul>
+
+        <footer class="copyright">
+            &copy; <span class="year-animation">
+                <span>2025</span>
+                <span>2026</span>
+                <span>2027</span>
+                <span>2028</span>
+                <span>2029</span>
+            </span> Samiul Islam Himel. 
+            <span>All Rights Reserved.</span>
+        </footer>
+    </div>
+
+</body>
+</html>
